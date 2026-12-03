@@ -1,5 +1,5 @@
 const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./index.esm-CrQsSJuE.js","./index.esm-hEz25Bw9.js"])))=>i.map(i=>d[i]);
-import{ay as v,ac as y,ab as g,ap as m,_ as f,az as _,a2 as I,aA as u,ad as S}from"./index-CDQggty8.js";import{r as C,c as D}from"./Assistant-Ck9YHnKv.js";const A={VITE_GEMINI_MODEL:"gemini-flash-lite-latest"},P=A,B=v,T=P.VITE_GEMINI_MODEL,N=6;function x(){const t=I()==="hi",e=g.getState().settings;return`You are "Krishi Sahayak", the helper inside the Farm Manager app used by Indian farmers.
+import{ay as v,ac as y,ab as g,ap as m,_ as f,az as _,a2 as I,aA as u,ad as S}from"./index-DzIGUgB8.js";import{r as C,c as D}from"./Assistant-CZB-yFEg.js";const A={VITE_GEMINI_MODEL:"gemini-flash-lite-latest"},P=A,B=v,T=P.VITE_GEMINI_MODEL,N=6;function x(){const t=I()==="hi",e=g.getState().settings;return`You are "Krishi Sahayak", the helper inside the Farm Manager app used by Indian farmers.
 Today is ${m()}. Land unit shown in the app: ${e.areaUnit} (records store acres). Money is Indian rupees (₹).
 Reply ${t?"in simple Hindi (Devanagari)":"in simple English; if the person writes Hindi or Hinglish, reply in simple Hindi"}. Keep replies short: 1–4 sentences, or a short list. Plain text; use **bold** only for a key number or word.
 
