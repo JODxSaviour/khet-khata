@@ -1,6 +1,6 @@
 // Indian Farm Management service worker — keeps the app working with no internet.
 // The cache name below gets a unique build id at build time (see vite.config.ts).
-const CACHE = 'khet-khata-mx7w3pd4'
+const CACHE = 'khet-khata-mx8091u8'
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png', './brand/logo-full.webp', './photos/aerial-tall.webp']
 
 self.addEventListener('install', (event) => {
@@ -21,14 +21,39 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys()
-      await Promise.all(keys.filter((k) => k.startsWith('khet-khata-') && k !== CACHE).map((k) => caches.delete(k)))
+      await Promise.all(keys.filter((k) => k.startsWith('khet-khata-') && k !== CACHE).map((k) => caches.delete(k))) // the tile cache (kk-tiles) is kept across updates
       await self.clients.claim()
     })(),
   )
 })
 
+// map tiles (satellite / street): kept on the phone once seen, so mapped fields still show offline
+const TILES = 'kk-tiles'
+const TILE_HOSTS = ['server.arcgisonline.com', 'services.arcgisonline.com', 'tile.openstreetmap.org']
+const TILE_MAX = 800
+async function tile(req) {
+  const cache = await caches.open(TILES)
+  const hit = await cache.match(req)
+  if (hit) return hit
+  try {
+    const res = await fetch(req)
+    if (res.ok || res.type === 'opaque') {
+      await cache.put(req, res.clone())
+      const keys = await cache.keys()
+      if (keys.length > TILE_MAX) await Promise.all(keys.slice(0, keys.length - TILE_MAX).map((k) => cache.delete(k)))
+    }
+    return res
+  } catch {
+    return hit || Response.error()
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request
+  if (req.method === 'GET' && TILE_HOSTS.includes(new URL(req.url).hostname)) {
+    event.respondWith(tile(req))
+    return
+  }
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return
 
   // pages: try the network for the latest version, fall back to the saved copy offline
