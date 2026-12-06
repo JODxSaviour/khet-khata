@@ -1,0 +1,1 @@
+import{_ as e,$ as a,ar as n,aE as r}from"./index-JeOaEvme.js";function t(){return e.jsxs(e.Fragment,{children:[e.jsx(a,{...n("bin"),title:"Recycle bin",hi:"हटाए गए",sub:"Check deleted entries and bring them back"}),e.jsx(r,{})]})}export{t as default};
